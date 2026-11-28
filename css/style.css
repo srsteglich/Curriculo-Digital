@@ -1,0 +1,267 @@
+  :root {
+    --navy-primary: #1B365D;
+    --navy-dark: #0F2342;
+    --accent-blue: #2563EB;
+    --slate-muted: #4A5568;
+    --bg-soft: #F8FAFC;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-soft);
+    color: #1F2937;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    padding-top: 56px;
+  }
+
+  /* Navbar suave com blur */
+  .navbar-custom {
+    background-color: rgba(15, 35, 66, 0.96) !important;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  /* =========================================
+     CORREÇÃO E MELHORIA DO CARROSSEL
+     ========================================= */
+ /* Define a altura do carrossel inteiro */
+  #myCarousel {
+    height: 70vh; /* Ocupa 70% da altura da tela */
+    min-height: 400px; /* Altura mínima para telas menores */
+    background-color: var(--navy-dark); /* Fundo escuro */
+  }
+
+  /* Faz o container interno ocupar toda a altura */
+  #myCarousel .carousel-inner,
+  #myCarousel .carousel-item {
+    height: 100%;
+  }
+
+  /* A MÁGICA: Aplica o cover para não distorcer e preencher todo o espaço */
+  #myCarousel .carousel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Preenche cortando o excesso */
+    object-position: center; /* Centraliza o corte */
+    filter: brightness(0.45); /* Mantém o escurecimento para o texto aparecer */
+  }
+
+  /* Ajuste para telas menores (Mobile) */
+  @media (max-width: 768px) {
+    #myCarousel {
+      height: 50vh; /* Mais baixo no celular */
+    }
+  }
+
+  /* Carousel refinado */
+  .carousel-item {
+    height: 460px;
+    background-color: var(--navy-dark);
+  }
+  .carousel-item img {
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+    filter: brightness(0.45);
+  }
+  .carousel-caption {
+    bottom: 22%;
+  }
+
+  /* Títulos de Seção */
+  .section-title {
+    color: var(--navy-primary);
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 64px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--navy-primary), var(--accent-blue));
+  }
+
+  /* Cards & Accordion Bootstrap 5 */
+  .cv-accordion .accordion-item {
+    border: 1px solid #E2E8F0;
+    border-radius: 14px !important;
+    margin-bottom: 1.15rem;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 35, 66, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #FFFFFF;
+  }
+  .cv-accordion .accordion-item:hover {
+    box-shadow: 0 8px 24px rgba(15, 35, 66, 0.08);
+  }
+  .cv-accordion .accordion-button {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--navy-primary);
+    background-color: #FFFFFF;
+    padding: 1.15rem 1.4rem;
+  }
+  .cv-accordion .accordion-button:not(.collapsed) {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--navy-primary) 0%, #264B82 100%);
+    box-shadow: none;
+  }
+  .cv-accordion .accordion-button:not(.collapsed)::after {
+    filter: brightness(0) invert(1);
+  }
+  .cv-accordion .accordion-button:focus {
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.2);
+  }
+
+  /* Timeline de Experiência */
+  .timeline-wrapper {
+    position: relative;
+    padding-left: 1.6rem;
+    border-left: 3px solid #CBD5E1;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.75rem;
+    padding: 1.15rem 1.25rem;
+    background: #F8FAFC;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .timeline-item:hover {
+    border-color: #93C5FD;
+    background-color: #FFFFFF;
+  }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -2.08rem;
+    top: 1.35rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 0 0 2px var(--accent-blue);
+  }
+  .timeline-item.current-job {
+    border-left: 4px solid var(--accent-blue);
+    background-color: #F0F7FF;
+  }
+
+  /* Callout História de Superação */
+  .callout-box {
+    background-color: #F0F4F8;
+    border-left: 4px solid var(--accent-blue);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+  }
+
+  /* Badges de Tecnologias */
+  .tech-badge {
+    background-color: #EEF2FF;
+    color: var(--navy-primary);
+    border: 1px solid #C7D2FE;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.32em 0.65em;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 2px 3px 2px 0;
+  }
+
+  /* Garantir que setas e indicadores do carrossel fiquem sempre clicáveis acima do texto */
+  .carousel-control-prev,
+  .carousel-control-next,
+  .carousel-indicators {
+    z-index: 15 !important;
+    cursor: pointer;
+  }
+
+  /* Featurettes & Fotos */
+  .profile-photo, .medal-photo {
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(15, 35, 66, 0.14);
+    object-fit: cover;
+  }
+
+  /* Player de áudio - História de Superação */
+  .audio-story {
+  background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);
+  border: 1px solid #93C5FD;
+  border-left: 5px solid var(--accent-blue);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+  }
+  .audio-story .audio-title {
+  color: var(--navy-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  }
+  .audio-story audio {
+  width: 100%;
+  max-width: 480px;
+  height: 40px;
+  outline: none;
+  }
+  .audio-story .audio-hint {
+  font-size: 0.82rem;
+  color: var(--slate-muted);
+  margin-top: 0.4rem;
+  margin-bottom: 0;
+  }
+
+  /* ===== Destaque da Seção 2 (História de Superação) ===== */
+  #sec-superacao {
+    border: 1px solid #BFDBFE !important;
+    background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 100%);
+    position: relative;
+  }
+  #sec-superacao .accordion-button {
+    background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 100%);
+    color: var(--navy-primary);
+  }
+  #sec-superacao .accordion-button:not(.collapsed) {
+    background: linear-gradient(135deg, var(--navy-primary) 0%, #264B82 100%);
+    color: #FFFFFF;
+  }
+  /* Selo "Destaque" no canto do botão */
+  #sec-superacao .accordion-button::before {
+    content: "★ Destaque";
+    position: absolute;
+    top: -1px;
+    right: 3.2rem;
+    background: #FBBF24;
+    color: #78350F;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.22rem 0.55rem;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Esconde o selo quando aberto (fica redundante) */
+  #sec-superacao .accordion-button:not(.collapsed)::before {
+    opacity: 0;
+  }
+  /* Pequena animação de "respiração" para chamar atenção */
+  @keyframes subtlePulse {
+    0%, 100% { box-shadow: 0 4px 14px rgba(15, 35, 66, 0.06); }
+    50%      { box-shadow: 0 4px 22px rgba(37, 99, 235, 0.18); }
+  }
+  #sec-superacao:not(:has(.accordion-button:not(.collapsed))) {
+    animation: subtlePulse 3.5s ease-in-out infinite;
+  }
