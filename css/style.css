@@ -11,7 +11,7 @@
   }
 
   body {
-    background-color: var(--bg-soft);
+    background-color: var(--bg-soft) !important;
     color: #1F2937;
     font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
     padding-top: 56px;
