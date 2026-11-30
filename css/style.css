@@ -19,7 +19,8 @@
 
   /* Navbar suave com blur */
   .navbar-custom {
-    background-color: rgba(15, 35, 66, 0.96) !important;
+    /* background-color: rgba(15, 35, 66, 0.96) !important; */
+    background-color: #F8FAFC !important; 
     backdrop-filter: blur(8px);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
   }
