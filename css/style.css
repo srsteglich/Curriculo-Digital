@@ -32,7 +32,7 @@
   #myCarousel {
     height: 70vh; /* Ocupa 70% da altura da tela */
     min-height: 400px; /* Altura mínima para telas menores */
-    background-color: var(--navy-dark); /* Fundo escuro */
+    /* background-color: var(--navy-dark); /* Fundo escuro */
   }
 
   /* Faz o container interno ocupar toda a altura */
