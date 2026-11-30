@@ -19,8 +19,7 @@
 
   /* Navbar suave com blur */
   .navbar-custom {
-    /* background-color: rgba(15, 35, 66, 0.96) !important; */
-    background-color: #F8FAFC !important; 
+    background-color: rgba(15, 35, 66, 0.96) !important;     
     backdrop-filter: blur(8px);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
   }
@@ -32,7 +31,7 @@
   #myCarousel {
     height: 70vh; /* Ocupa 70% da altura da tela */
     min-height: 400px; /* Altura mínima para telas menores */
-    /* background-color: var(--navy-dark); /* Fundo escuro */
+    background-color: var(--navy-dark); /* Fundo escuro */
   }
 
   /* Faz o container interno ocupar toda a altura */
